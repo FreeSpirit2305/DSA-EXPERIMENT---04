@@ -1,0 +1,37 @@
+1. Insert
+2. Delete Beginning
+3. Delete End
+4. Delete Element
+5. Display
+6. Exit
+Enter your choice: 1
+Enter value: 10
+
+Enter your choice: 1
+Enter value: 20
+
+Enter your choice: 1
+Enter value: 30
+
+Enter your choice: 5
+List elements: 10 20 30 
+
+Enter your choice: 2
+Enter your choice: 5
+List elements: 20 30 
+
+Enter your choice: 3
+Enter your choice: 5
+List elements: 20 
+
+Enter your choice: 4
+Enter element to delete: 20
+
+Enter your choice: 5
+List is empty.
+
+Enter your choice: 4
+Enter element to delete: 50
+Element not found.
+
+Enter your choice: 6
