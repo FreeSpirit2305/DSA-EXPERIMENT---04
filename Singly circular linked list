@@ -1,0 +1,128 @@
+#include <stdio.h> 
+#include <stdlib.h> 
+struct Node { 
+    int data; 
+    struct Node *next; 
+}; 
+struct Node *head = NULL; 
+void insert(int value) { 
+    struct Node *newNode = (struct Node*)malloc(sizeof(struct Node)); 
+    newNode->data = value; 
+    if (head == NULL) { 
+        head = newNode; 
+        newNode->next = head; 
+    } else { 
+        struct Node *temp = head; 
+        while (temp->next != head) 
+            temp = temp->next; 
+        temp->next = newNode; 
+        newNode->next = head; 
+    } 
+} 
+void deleteBeginning() { 
+    if (head == NULL) { 
+        printf("List is empty.\n"); 
+        return; 
+    } 
+    if (head->next == head) { 
+        free(head); 
+        head = NULL; 
+        return; 
+    } 
+    struct Node *temp = head, *last = head; 
+    while (last->next != head) 
+        last = last->next; 
+    head = head->next; 
+    last->next = head; 
+    free(temp); 
+} 
+void deleteEnd() { 
+    if (head == NULL) { 
+        printf("List is empty.\n"); 
+        return; 
+    } 
+    if (head->next == head) { 
+        free(head); 
+        head = NULL; 
+        return; 
+    } 
+    struct Node *temp = head, *prev = NULL; 
+    while (temp->next != head) { 
+        prev = temp; 
+        temp = temp->next; 
+    } 
+    prev->next = head; 
+    free(temp); 
+} 
+ 
+void deleteElement(int value) { 
+    if (head == NULL) { 
+        printf("List is empty.\n"); 
+        return; 
+    } 
+    if (head->data == value) { 
+        deleteBeginning(); 
+        return; 
+    } 
+    struct Node *temp = head, *prev = NULL; 
+    do { 
+        prev = temp; 
+        temp = temp->next; 
+        if (temp->data == value) { 
+            prev->next = temp->next; 
+            free(temp); 
+            return; 
+        } 
+    } while (temp != head); 
+    printf("Element not found.\n"); 
+} 
+ 
+void display() { 
+    if (head == NULL) { 
+        printf("List is empty.\n"); 
+        return; 
+    } 
+    struct Node *temp = head; 
+    printf("List elements: "); 
+    do { 
+        printf("%d ", temp->data); 
+        temp = temp->next; 
+    } while (temp != head); 
+    printf("\n"); 
+} 
+ 
+int main() { 
+    int choice, value; 
+    while (1) { 
+        printf("\n1. Insert\n2. Delete Beginning\n3. Delete End\n4. Delete Element\n5. Display\n6. 
+Exit\n"); 
+        printf("Enter your choice: "); 
+        scanf("%d", &choice); 
+        switch (choice) { 
+            case 1: 
+                printf("Enter value: "); 
+                scanf("%d", &value); 
+                insert(value); 
+                break; 
+            case 2: 
+                deleteBeginning(); 
+                break; 
+            case 3: 
+                deleteEnd(); 
+                break; 
+            case 4: 
+                printf("Enter element to delete: "); 
+                scanf("%d", &value); 
+                deleteElement(value); 
+                break; 
+            case 5: 
+                display(); 
+                break; 
+            case 6: 
+                exit(0); 
+            default: 
+                printf("Invalid choice.\n"); 
+        } 
+    } 
+    return 0; 
+}
